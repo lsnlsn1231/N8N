@@ -1,0 +1,396 @@
+{
+  "name": "ASIN查变体",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        3056,
+        -112
+      ],
+      "id": "be9ba7de-8e6e-4fbc-92d3-b5e3aa69f038",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.moonstatistics.com/api/scrapy_task_app/scrapy_task_list_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json, text/plain, */*"
+            },
+            {
+              "name": "accept-language",
+              "value": "zh-CN,zh;q=0.9"
+            },
+            {
+              "name": "authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6Imp3dCJ9.eyJ1c2VybmFtZSI6IjE3Nzg1MDM0NjYzQDExMS5jb20iLCJleHAiOjE3NjkxNDAwNDd9.RHjVi8_xBtKOb6hoF-NIL0BMiJek8TP0_W9oR2YMgoU"
+            },
+            {
+              "name": "origin",
+              "value": "https://www.moonstatistics.com"
+            },
+            {
+              "name": "priority",
+              "value": "u=1, i"
+            },
+            {
+              "name": "referer",
+              "value": "https://www.moonstatistics.com/admin/recovery/DataTaskList"
+            },
+            {
+              "name": "sec-ch-ua",
+              "value": "\"Google Chrome\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+            },
+            {
+              "name": "sec-ch-ua-mobile",
+              "value": "?0"
+            },
+            {
+              "name": "sec-ch-ua-platform",
+              "value": "\"Windows\""
+            },
+            {
+              "name": "sec-fetch-dest",
+              "value": "empty"
+            },
+            {
+              "name": "sec-fetch-mode",
+              "value": "cors"
+            },
+            {
+              "name": "sec-fetch-site",
+              "value": "same-origin"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "x-requested-with",
+              "value": "XMLHttpRequest"
+            },
+            {
+              "name": "cookie",
+              "value": "_ga=GA1.1.1340641201.1764122222;_gcl_au=1.1.215637425.1764122223;Hm_lvt_d3fe78f825d10d53e00e8204eca50da7=1767058946,1767516797,1767677960,1767844046;HMACCOUNT=61E9E126C34259FD;userInfo=%7B%22username%22%3A%2217785034663%40111.com%22%2C%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6Imp3dCJ9.eyJ1c2VybmFtZSI6IjE3Nzg1MDM0NjYzQDExMS5jb20iLCJleHAiOjE3NjkxNDAwNDd9.RHjVi8_xBtKOb6hoF-NIL0BMiJek8TP0_W9oR2YMgoU%22%2C%22authplatforms%22%3A%5B%22api_vip%22%2C%22amz_history%22%2C%22express%22%2C%22plugin_amz%22%2C%22coin%22%2C%22amazon%22%2C%22amz_cat%22%2C%22bulk_sales%22%5D%2C%22register_diff%22%3A43%7D;islogin=1;Hm_lpvt_d3fe78f825d10d53e00e8204eca50da7=1767850700;_ga_HP4PVV7ESC=GS2.1.s1767848737$o96$g1$t1767850749$j60$l0$h0;"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n    \"pageNo\": 1,\n    \"pageSize\": 10,\n    \"task_type\": \"keyword_plus\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3264,
+        -112
+      ],
+      "id": "687d5e22-f2c6-41bc-8ce3-fafff12d3cef",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3472,
+        -112
+      ],
+      "id": "9d3eda7e-71e6-4975-87f4-ff402d304a43",
+      "name": "Wait",
+      "webhookId": "62df53b7-e5bc-4f62-bb49-a61869ad7d62"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.moonstatistics.com/api/v1/scrapy/scrapy_result_list",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n        \"key\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6Imp3dCJ9.eyJ1c2VybmFtZSI6InRlc3RAMTY\",\n  \"pageNo\": 1,\n  \"pageSize\": 10,\n  \"hasvariants\": 0,\n  \"ifprime\": 0,\n  \"mark_filter\": \"\",\n  \"hasCustomize\": 0,\n  \"noredirect_asin\": 0,\n  \"store\": \"us\",\n  \"order_value\": \"update_time\",\n  \"order_type\": \"descending\",\n  \"post_id\": [\n    \"scragrbGrROt\"\n  ]\n\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3680,
+        -112
+      ],
+      "id": "762d3877-952d-4ec2-93a7-1782b6109b61",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "brands",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        3888,
+        -112
+      ],
+      "id": "7212a549-08f7-4277-b55e-d15ce874228c",
+      "name": "数据处理"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        4128,
+        -112
+      ],
+      "id": "c5f95c80-d248-46bb-8844-69042fbd1554",
+      "name": "数据处理1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        4368,
+        -112
+      ],
+      "id": "055c6396-2072-4438-9ece-f672fb7ec21e",
+      "name": "保存"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.moonstatistics.com/api/v1/scrapy/save_scrapy_task_api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{  \"key\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6Imp3dCJ9.eyJ1c2VybmFtZSI6IjE3Nzg1MDM0NjYzQDExMS5jb20iLCJleHAiOjE3Njk2NTM1NzR9.JoVh7tqdZjenQK5hhtkghid9VKzMMqTyBMFoEBtWmWQ\",\n    \"store\":\"us\",\n    \"post_name\": \"任务1万\",\n   \"content\": \"B0GF368F7Z\",\n    \"target_type\": \"asin\",\n    \"task_type\": \"asin\",\n    \"store\": \"us\",\n  \"result_vip_cols_if\": true\n  \n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        4576,
+        -112
+      ],
+      "id": "e4d16213-45b7-4503-8a3a-e1cdf20878cc",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.moonstatistics.com/api/v1/scrapy/task_list",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n      \"key\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6Imp3dCJ9.eyJ1c2VybmFtZSI6IjE3Nzg1MDM0NjYzQDExMS5jb20iLCJleHAiOjE3Njk2NTM1NzR9.JoVh7tqdZjenQK5hhtkghid9VKzMMqTyBMFoEBtWmWQ\",\n  \"pageNo\": 1,\n  \"pageSize\": 10,\n  \"post_id\": \"{{ $json.post_id }}\"\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        4784,
+        -112
+      ],
+      "id": "81ae21e3-1970-4fb3-b065-0733c3b6b14f",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.moonstatistics.com/api/v1/scrapy/scrapy_result_list",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"key\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6Imp3dCJ9.eyJ1c2VybmFtZSI6IjE3Nzg1MDM0NjYzQDExMS5jb20iLCJleHAiOjE3Njk2NTM1NzR9.JoVh7tqdZjenQK5hhtkghid9VKzMMqTyBMFoEBtWmWQ\",\n   \"pageNo\": 1,\n  \"pageSize\": 10,\n  \"hasvariants\": 0,\n  \"ifprime\": 0,\n  \"mark_filter\": \"\",\n  \"hasCustomize\": 0,\n  \"noredirect_asin\": 0,\n  \"store\": \"us\",\n  \"order_value\": \"update_time\",\n  \"order_type\": \"descending\",\n  \"post_id\": [\n    \"{{ $('HTTP Request2').item.json.post_id }}\"\n  ]\n\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        4992,
+        -112
+      ],
+      "id": "4ddb134f-9e1e-4ec7-8e97-dc8c72d390e2",
+      "name": "HTTP Request4"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        5200,
+        -112
+      ],
+      "id": "5eaf2772-1399-4a48-b597-9da566efb209",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        5408,
+        -112
+      ],
+      "id": "8a77ac2b-893a-46b1-ac5e-97b1fe931d9f",
+      "name": "Convert to File"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {},
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "数据处理",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "数据处理": {
+      "main": [
+        [
+          {
+            "node": "数据处理1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "数据处理1": {
+      "main": [
+        [
+          {
+            "node": "保存",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "保存": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "96c28249-32f6-4021-8c05-3d99dd837357",
+  "meta": {
+    "instanceId": "119645a2ad81c17ca3650e7fd42bfb2a245b9fe246df6cd45fa62691655a97d0"
+  },
+  "id": "ChbdlbXbLOAwjTPB",
+  "tags": []
+}
